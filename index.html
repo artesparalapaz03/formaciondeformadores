@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artes para la Paz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="#" class="navbar-logo">
+        <img src="img/logo-artes.png" alt="Logo Artes para la Paz" class="logo-img" />
+      </a>
+      
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#que-es" class="nav-link">¿Qué es?</a>
+        </li>
+        <li class="nav-item">
+          <a href="#gestion" class="nav-link">Gestión del conocimiento</a>
+        </li>
+        <li class="nav-item">
+          <a href="#circulacion" class="nav-link">Circulación de saberes</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle" id="dropdownToggle" aria-label="Menú Herramientas" aria-expanded="false" aria-haspopup="true">
+            Herramientas
+            <svg class="dropdown-icon" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+              <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <ul class="dropdown-menu" id="dropdownMenu" role="menu">
+            <li role="none"><a href="#cartografia" role="menuitem">Cartografía</a></li>
+            <li role="none"><a href="#preguntas" role="menuitem">Preguntas</a></li>
+            <li role="none"><a href="#pa-psicologicos" role="menuitem">P.A. Psicológicos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO CARRUSEL -->
+  <section class="hero">
+    <!-- Overlay degradado -->
+    <div class="hero-overlay"></div>
+
+    <!-- Carrusel de imágenes -->
+    <div class="carousel">
+      <div class="carousel-slide active">
+        <img src="img/hero-antioquia.jpg" alt="Antioquia" />
+      </div>
+      <div class="carousel-slide">
+        <img src="img/hero-cordoba.jpg" alt="Córdoba" />
+      </div>
+      <div class="carousel-slide">
+        <img src="img/hero-sai.jpg" alt="SAI" />
+      </div>
+      <div class="carousel-slide">
+        <img src="img/hero-choco.jpg" alt="Chocó" />
+      </div>
+    </div>
+
+    <!-- Decorativos (círculos de colores) -->
+    <div class="decorative-circle circle-blue"></div>
+    <div class="decorative-circle circle-magenta"></div>
+    <div class="decorative-circle circle-yellow"></div>
+
+    <!-- Logos institucionales al pie del hero -->
+    <div class="hero-logos">
+      <img src="img/logos-culturas.png" alt="Culturas" class="institutional-logo institutional-logo--large" />
+    </div>
+
+    <!-- Indicadores del carrusel -->
+    <div class="carousel-indicators">
+      <button class="indicator active" data-slide="0"></button>
+      <button class="indicator" data-slide="1"></button>
+      <button class="indicator" data-slide="2"></button>
+      <button class="indicator" data-slide="3"></button>
+    </div>
+  </section>
+
+  <div class="content-background">
+    <!-- SECCIÓN: ¿QUÉ ES ARTES PARA LA PAZ? -->
+    <section class="what-is-section" id="que-es">
+      <div class="what-is-container">
+        <h2 class="section-title">¿QUÉ ES ARTES PARA LA PAZ?</h2>
+
+        <p class="intro-text">
+          Bienvenidos a este espacio que compende meses de co-creación, diálogo y diseño pedagógico desde el componente de Formación de Formadores (Región 3) del programa Artes para la Paz (APP).
+          <em>Esta plataforma no representa el portal institucional del Ministerio.</em>
+        </p>
+
+        <p class="main-description">
+          Artes para la Paz es la apuesta cultural más ambiciosa del Gobierno de Colombia (PND 2022-2026), orientada a transformar vidas a través del arte. Esta plataforma es una herramienta de consulta y memoria pedagógica del equipo de formación, y pone en el centro las metodologías, guías didácticas y voces comunitarias que dieron vida al programa. Desde un enfoque horizontal, reúne experiencias, metodologías y voces comunitarias para promover el arte como modo de confrontación cultural, conectando la academia con las realidades de cada territorio y fortaleciendo las narrativas locales mediante la reflexión y la lúdica.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: GALERÍA "EN EL TERRITORIO" -->
+    <section class="gallery-section">
+      <div class="gallery-container">
+        <h3 class="gallery-title">Galería "En el territorio"</h3>
+        <p class="gallery-subtitle">
+          En cada uno de estos espacios encontrarán un registro fotográfico del proyecto tomadas en los distintos departamentos en donde se ha llevado a cabo.
+        </p>
+
+      <div class="gallery-grid" role="list">
+        <a href="#" class="gallery-item" role="listitem" aria-label="Galería de Antioquia">
+          <div class="gallery-image-wrapper">
+            <img src="img/foto-antioquia.jpg" alt="Fotografía del proyecto en Antioquia" class="gallery-image" />
+          </div>
+          <p class="gallery-label">ANTIOQUIA</p>
+        </a>
+
+        <a href="#" class="gallery-item" role="listitem" aria-label="Galería de Córdoba">
+          <div class="gallery-image-wrapper">
+            <img src="img/foto-cordoba.jpg" alt="Fotografía del proyecto en Córdoba" class="gallery-image" />
+          </div>
+          <p class="gallery-label">CÓRDOBA</p>
+        </a>
+
+        <a href="#" class="gallery-item" role="listitem" aria-label="Galería de SAI">
+          <div class="gallery-image-wrapper">
+            <img src="img/foto-sai.jpg" alt="Fotografía del proyecto en SAI" class="gallery-image" />
+          </div>
+          <p class="gallery-label">SAI</p>
+        </a>
+
+        <a href="#" class="gallery-item" role="listitem" aria-label="Galería de Chocó">
+          <div class="gallery-image-wrapper">
+            <img src="img/foto-choco.jpg" alt="Fotografía del proyecto en Chocó" class="gallery-image" />
+          </div>
+          <p class="gallery-label">CHOCÓ</p>
+        </a>
+      </div>
+        </div>
+    </section>
+  </div>
+
+  <section class="gestion-section" id="gestion">
+    <div class="section-container">
+      <h2 class="section-title">Gestión del conocimiento</h2>
+      <p class="section-text">
+        La propuesta surge como respuesta directa a necesidades identificadas en la Región 3, donde se evidenció una brecha entre lo creativo/pedagógico y lo administrativo. Más que una capacitación aislada, se plantea como un ecosistema de herramientas para fortalecer y profesionalizar la gestión cultural. Además, se fundamenta en las voces del territorio, no en supuestos, lo que le da pertinencia contextual y garantiza que las soluciones respondan a necesidades reales y específicas.
+      </p>
+
+      <div class="gestion-video-carousel">
+        <button class="carousel-control prev" id="gestionPrev" aria-label="Video anterior">◄</button>
+
+        <a href="#" class="video-card" id="gestionVideoLink" target="_blank" rel="noopener noreferrer">
+          <img src="img/gestion-ia.png" alt="Gestión IA" class="video-thumb" id="gestionVideoThumb" />
+          <div class="video-overlay">
+            <span class="play-button">▶</span>
+          </div>
+        </a>
+
+        <button class="carousel-control next" id="gestionNext" aria-label="Siguiente video">►</button>
+      </div>
+
+      <div class="video-meta">
+        <h3 class="video-title" id="gestionVideoTitle">INTRODUCCIÓN A LA IA</h3>
+        <p class="video-description" id="gestionVideoDescription">
+          En la Región 3, donde existe una tensión entre lo creativo y lo administrativo, la formación en Inteligencia Artificial se vuelve una necesidad estratégica. La IA permite simplificar procesos y reducir la carga administrativa, liberando tiempo y recursos para fortalecer el impacto social.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="circulacion-section" id="circulacion">
+    <div class="section-container">
+      <h2 class="section-title">Circulación de saberes</h2>
+      <p class="section-text">
+        Esta sección visibiliza el intercambio de experiencias, prácticas y conocimientos entre comunidades, artistas y agentes culturales.
+      </p>
+
+      <div class="circulacion-carousel-wrapper">
+        <button class="carousel-control circulacion-prev" id="circulacionPrev" aria-label="Video anterior">◄</button>
+
+        <div class="circulacion-card">
+          <div class="circulacion-card-row">
+            <img src="img/foto-Ender.png" alt="Ender Lezama" class="speaker-photo" id="circulacionSpeakerPhoto" />
+            <div class="circulacion-card-content">
+              <h3 class="circulacion-card-title" id="circulacionCardTitle">Procesos creativos, música y composición con relación al territorio – Ender Lezama:</h3>
+              <p class="circulacion-card-description" id="circulacionCardDescription">
+                En este encuentro, el territorio deja de ser el escenario de la música para convertirse en su materia prima. Componer con relación al territorio implica aprender a leer el paisaje —urbano o rural— como una fuente de estímulos sonoros. Se busca que los participantes identifiquen la “identidad sonora” de su entorno, reconociendo que cada comunidad posee un pulso rítmico y una narrativa melódica única.
+              </p>
+              <a href="#" class="circulacion-card-link" id="circulacionCardLink" target="_blank" rel="noopener noreferrer">Ver ►</a>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control circulacion-next" id="circulacionNext" aria-label="Siguiente video">►</button>
+      </div>
+
+      <div class="circulacion-dots" id="circulacionDots">
+        <button class="circulacion-dot" data-index="0"></button>
+        <button class="circulacion-dot" data-index="1"></button>
+        <button class="circulacion-dot" data-index="2"></button>
+        <button class="circulacion-dot active" data-index="3"></button>
+        <button class="circulacion-dot" data-index="4"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-section" id="herramientas">
+    <div class="section-container">
+      <h2 class="section-title">CAJA DE HERRAMIENTAS</h2>
+      <p class="section-text">
+        Esta caja de herramientas pretende ser un documento, que si bien, ofrece herramientas metodológicas para los ejercicios cartográficos, su mayor interés es que sea susceptible de apropiación de quien lo revise, y adaptable a las características y particularidades de los territorios.
+      </p>
+
+      <div class="tools-list">
+        <article class="tool-item" id="cartografia">
+          <a href="#" class="tool-item-link" target="_blank" rel="noopener noreferrer">
+            <img src="img/cartografia.png" alt="Cartografía" class="tool-item-image" />
+          </a>
+          <div class="tool-item-content">
+            <h3 class="tool-item-title">Cartografía</h3>
+            <p class="tool-item-description">El presente manual es resultado del diseño, la implementación y el efecto de ejercicios cartográficos, que aportarán a la implementación de herramientas pedagógicas, lúdicas y didácticas, como un documento de consulta permanente, y de material de soporte, con vigencia técnica más allá de la duración del programa.</p>
+            <p class="tool-item-extra-text">Durante el proceso de lectura del ejercicio, y la elaboración del laboratorio, es sugerible que se consideren elementos simbólicos propios del lugar donde se desarrolla. Para esto, se recomienda que antes de cada laboratorio se haga un ejercicio de activación corporal y pre-danza, donde se dispondrá el cuerpo y la mente, generando un puente entre la cotidianidad y el estado de presencia necesario para la acción artística o colectiva.</p>
+          </div>
+        </article>
+
+        <article class="tool-item" id="preguntas">
+          <a href="#" class="tool-item-link" target="_blank" rel="noopener noreferrer">
+            <img src="img/cartografia.png" alt="Preguntas" class="tool-item-image" />
+          </a>
+          <div class="tool-item-content">
+            <h3 class="tool-item-title">Preguntas</h3>
+            <p class="tool-item-description">El presente manual es resultado del diseño, la implementación y el efecto de ejercicios cartográficos, que aportarán a la implementación de herramientas pedagógicas, lúdicas y didácticas, como un documento de consulta permanente, y de material de soporte, con vigencia técnica más allá de la duración del programa.</p>
+          </div>
+        </article>
+
+        <article class="tool-item" id="pa-psicologicos">
+          <a href="#" class="tool-item-link" target="_blank" rel="noopener noreferrer">
+            <img src="img/cartografia.png" alt="P.A. Psicológicos" class="tool-item-image" />
+          </a>
+          <div class="tool-item-content">
+            <h3 class="tool-item-title">P.A. Psicológicos</h3>
+            <p class="tool-item-description">El presente manual es resultado del diseño, la implementación y el efecto de ejercicios cartográficos, que aportarán a la implementación de herramientas pedagógicas, lúdicas y didácticas, como un documento de consulta permanente, y de material de soporte, con vigencia técnica más allá de la duración del programa.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
