@@ -1,18 +1,12 @@
 // ===== NAVBAR MOBILE MENU =====
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('navMenu');
-const dropdownToggle = document.getElementById('dropdownToggle');
-const dropdownMenu = document.getElementById('dropdownMenu');
 
 hamburger.addEventListener('click', () => {
   const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
   hamburger.setAttribute('aria-expanded', !isOpen);
   hamburger.classList.toggle('active');
   navMenu.classList.toggle('active');
-  // Cerrar dropdown si está abierto
-  dropdownMenu.classList.remove('active');
-  dropdownToggle.setAttribute('aria-expanded', 'false');
-  dropdownToggle.classList.remove('active');
 });
 
 // Cerrar menú cuando se hace click en un link
@@ -24,33 +18,6 @@ navLinks.forEach(link => {
       navMenu.classList.remove('active');
     }
   });
-});
-
-// ===== DROPDOWN MENU =====
-dropdownToggle.addEventListener('click', (e) => {
-  e.preventDefault();
-  const isOpen = dropdownToggle.getAttribute('aria-expanded') === 'true';
-  dropdownToggle.setAttribute('aria-expanded', !isOpen);
-  dropdownMenu.classList.toggle('active');
-  dropdownToggle.classList.toggle('active');
-});
-
-// Cerrar dropdown al hacer click en un item
-const dropdownItems = dropdownMenu.querySelectorAll('a');
-dropdownItems.forEach(item => {
-  item.addEventListener('click', () => {
-    dropdownToggle.setAttribute('aria-expanded', 'false');
-    dropdownMenu.classList.remove('active');
-    dropdownToggle.classList.remove('active');
-  });
-});
-
-// Cerrar dropdown al hacer click fuera
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.dropdown')) {
-    dropdownMenu.classList.remove('active');
-    dropdownToggle.classList.remove('active');
-  }
 });
 
 // ===== CARRUSEL DE IMÁGENES =====
@@ -84,6 +51,47 @@ indicators.forEach((indicator, index) => {
     showSlide(currentSlide);
   });
 });
+
+function addSwipeSupport(element, onSwipeLeft, onSwipeRight) {
+  let startX = 0;
+  let startY = 0;
+  let isSwiping = false;
+  const threshold = 40;
+
+  element.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isSwiping = true;
+    }
+  }, { passive: true });
+
+  element.addEventListener('touchend', (e) => {
+    if (!isSwiping) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const diffX = endX - startX;
+    const diffY = endY - startY;
+
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+      if (diffX < 0) {
+        onSwipeLeft();
+      } else {
+        onSwipeRight();
+      }
+    }
+
+    isSwiping = false;
+  }, { passive: true });
+}
+
+const carouselContainer = document.querySelector('.carousel');
+if (carouselContainer) {
+  addSwipeSupport(carouselContainer, nextSlide, () => {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    showSlide(currentSlide);
+  });
+}
 
 // ===== GESTIÓN DEL CONOCIMIENTO VIDEO CAROUSEL =====
 const gestionVideos = [
@@ -161,31 +169,31 @@ const circulacionItems = [
     title: 'Procesos creativos, música y composición con relación al territorio – Ender Lezama:',
     description: 'En este encuentro, el territorio deja de ser el escenario de la música para convertirse en su materia prima. Componer con relación al territorio implica aprender a leer el paisaje —urbano o rural— como una fuente de estímulos sonoros. Se busca que los participantes identifiquen la "identidad sonora" de su entorno, reconociendo que cada comunidad posee un pulso rítmico y una narrativa melódica única.',
     photo: 'img/foto-Ender.png',
-    link: 'https://drive.google.com/file/d/1Gz83gfi1plNI7lGS5GmAJ73Qg_Se1h8T/view?usp=drive_link',
+    link: 'https://youtu.be/2cn1rVgffwQ?si=Dh6IcxNcoPHC2nbY',
   },
   {
     title: 'Profes de arte como ventana al mundo. Hablemos de procesos de pedagogía y restauración – Mateo Rendón:',
     description: 'El espacio "Profes de arte como ventana al mundo: procesos de pedagogía y restauración", facilitado por Mateo Rendón, se propone como un lugar de reflexión profunda sobre el rol ético y social del educador artístico. Ser "ventana al mundo" implica que el docente de arte tiene la responsabilidad de expandir el imaginario de sus estudiantes.',
     photo: 'img/foto-mateo.png',
-    link: 'https://drive.google.com/file/d/1ZLUc1mL4bdhdBR-6ZDaIcik274asU7t2/view?usp=drive_link',
+    link: 'https://youtu.be/lf5n4m5K1Qg?si=kMlp1Vyn-BnxXJLU',
   },
   {
     title: 'Esas no son penas. Recursos pedagógicos para la enseñanza del ritmo musical – Clara Lloreda:',
     description: 'Este espacio busca acercar a los participantes al ritmo musical como herramienta de conexión, cohesión grupal y expresión emocional. La formación pretende eliminar el miedo a enseñar música y utilizar el ritmo como estrategia pedagógica para dinamizar el aula, fortalecer el diálogo y promover el bienestar en el territorio.',
     photo: 'img/foto-clara.png',
-    link: 'https://drive.google.com/file/d/1BW-rPBex23fN_AntTqMhRl7Sb_STkT-t/view?usp=drive_link',
+    link: 'https://youtu.be/gwRSiyU1oiw?si=dn_xvZwZlapuM0t6',
   },
   {
     title: 'Etnoeducación: Arte, territorio y paz – Jimmy Molano:',
     description: 'Este espacio promueve el vínculo entre arte, identidad cultural y paz, resaltando la importancia de respetar las cosmovisiones de las comunidades. Su objetivo es brindar herramientas para usar el arte como medio de visibilización étnica, fortalecimiento comunitario e incidencia social y política desde el territorio.',
     photo: 'img/foto-jim.png',
-    link: 'https://drive.google.com/file/d/1Ia8nqPDFrc43D4d4ucI5tmLfixIwswXU/view?usp=drive_link',
+    link: 'https://youtu.be/l6k1ThGMUd4?si=b7ngUakgwCbJzmbW',
   },
   {
     title: 'El cuerpo en la escena artística. Territorio y creación para la paz – Evelyn Loaiza:',
     description: 'El espacio "El cuerpo en la escena artística: Territorio y creación para la paz", orientado por Evelyn Loaiza, invita a los participantes a reconocer su propia corporalidad como el escenario principal donde se gesta la transformación social. En contextos de construcción de paz, el cuerpo no solo habita el territorio; el cuerpo es territorio.',
     photo: 'img/foto-eve.png',
-    link: 'https://drive.google.com/file/d/1SsNn5EBv10B6NmCMpEzk0V-KB-c4b9am/view?usp=drive_link',
+    link: 'https://youtu.be/LvJ-u_v_MOo?si=AJeIz0GWroTl7PUF',
   },
 ];
 
@@ -232,6 +240,28 @@ circulacionDots.querySelectorAll('.circulacion-dot').forEach(dot => {
 
 updateCirculacionCard(currentCirculacionIndex);
 
+const gestionCarousel = document.querySelector('.gestion-video-carousel');
+if (gestionCarousel) {
+  addSwipeSupport(gestionCarousel, () => {
+    currentGestionIndex = (currentGestionIndex + 1) % gestionVideos.length;
+    updateGestionVideo(currentGestionIndex);
+  }, () => {
+    currentGestionIndex = (currentGestionIndex - 1 + gestionVideos.length) % gestionVideos.length;
+    updateGestionVideo(currentGestionIndex);
+  });
+}
+
+const circulacionCarousel = document.querySelector('.circulacion-carousel-wrapper');
+if (circulacionCarousel) {
+  addSwipeSupport(circulacionCarousel, () => {
+    currentCirculacionIndex = (currentCirculacionIndex + 1) % circulacionItems.length;
+    updateCirculacionCard(currentCirculacionIndex);
+  }, () => {
+    currentCirculacionIndex = (currentCirculacionIndex - 1 + circulacionItems.length) % circulacionItems.length;
+    updateCirculacionCard(currentCirculacionIndex);
+  });
+}
+
 // ===== SMOOTH SCROLL PARA LINKS =====
 const links = document.querySelectorAll('a[href^="#"]');
 links.forEach(link => {
@@ -243,6 +273,29 @@ links.forEach(link => {
         behavior: 'smooth',
         block: 'start'
       });
+    }
+  });
+});
+
+// ===== GALERÍA: asegurar que las imágenes abran sus enlaces en nueva pestaña =====
+const galleryItems = document.querySelectorAll('.gallery-item');
+galleryItems.forEach(item => {
+  // Click en todo el item abre el enlace en nueva pestaña
+  item.addEventListener('click', (e) => {
+    const href = item.getAttribute('href');
+    if (href && !href.startsWith('#')) {
+      // Previene duplicar la navegación si el anchor ya lo hace
+      e.preventDefault();
+      window.open(href, '_blank', 'noopener');
+    }
+  });
+  // Soporte de accesibilidad: Enter también abre
+  item.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const href = item.getAttribute('href');
+      if (href && !href.startsWith('#')) {
+        window.open(href, '_blank', 'noopener');
+      }
     }
   });
 });
@@ -263,14 +316,3 @@ window.addEventListener('scroll', () => {
   lastScrollTop = scrollTop;
 });
 
-// ===== GALLERY ITEMS INTERACTIVITY =====
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-galleryItems.forEach(item => {
-  item.addEventListener('click', (e) => {
-    e.preventDefault();
-    const label = item.querySelector('.gallery-label').textContent;
-    console.log(`Galería: ${label}`);
-    // Aquí puedes agregar la lógica para abrir un modal o navegar a otra página
-  });
-});
