@@ -140,6 +140,7 @@ const gestionVideoLink = document.getElementById('gestionVideoLink');
 const gestionVideoThumb = document.getElementById('gestionVideoThumb');
 const gestionVideoTitle = document.getElementById('gestionVideoTitle');
 const gestionVideoDescription = document.getElementById('gestionVideoDescription');
+const gestionDots = document.getElementById('gestionDots');
 
 function updateGestionVideo(index) {
   const video = gestionVideos[index];
@@ -149,6 +150,13 @@ function updateGestionVideo(index) {
   gestionVideoThumb.alt = video.title;
   gestionVideoTitle.textContent = video.title;
   gestionVideoDescription.textContent = video.description;
+
+  if (gestionDots) {
+    const dots = gestionDots.querySelectorAll('.circulacion-dot');
+    dots.forEach(dot => dot.classList.remove('active'));
+    const activeDot = gestionDots.querySelector(`.circulacion-dot[data-index="${index}"]`);
+    if (activeDot) activeDot.classList.add('active');
+  }
 }
 
 gestionPrev.addEventListener('click', () => {
@@ -160,6 +168,15 @@ gestionNext.addEventListener('click', () => {
   currentGestionIndex = (currentGestionIndex + 1) % gestionVideos.length;
   updateGestionVideo(currentGestionIndex);
 });
+
+if (gestionDots) {
+  gestionDots.querySelectorAll('.circulacion-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      currentGestionIndex = Number(dot.dataset.index);
+      updateGestionVideo(currentGestionIndex);
+    });
+  });
+}
 
 updateGestionVideo(currentGestionIndex);
 
